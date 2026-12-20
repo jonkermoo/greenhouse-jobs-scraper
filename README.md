@@ -2,6 +2,18 @@
 
 **[Try it free on Apify](https://apify.com/datacrush/greenhouse-jobs-scraper)**
 
+## What does Greenhouse Jobs Scraper do?
+
+It turns the career pages of companies that hire through Greenhouse into a spreadsheet. Type a company name and get its open jobs with **salary, location, department, dates, full description and link**, as Excel, CSV or JSON, or through the API.
+
+- **Pay only for results.** Companies that aren't found, unclear names and duplicates are free, and the run tells you why a company was skipped.
+- **Just type the name.** Company names, websites and Greenhouse links all work.
+- **Scrape what you need:** every job, or only certain titles, places, remote jobs or recent posts.
+- **More salaries.** Some companies write the pay only in the job text. You get those too, marked so you can tell them apart.
+- **Only new jobs.** Run it daily and get only jobs you haven't received before.
+
+No code and no Greenhouse account needed. Sign in to Apify to run it.
+
 ## Use it from code
 
 Node (`npm install apify-client`):
@@ -30,7 +42,21 @@ curl -X POST "https://api.apify.com/v2/acts/datacrush~greenhouse-jobs-scraper/ru
   -d '{"companies": ["Discord", "Figma"], "titleKeywords": ["engineer"], "maxJobs": 20}'
 ```
 
-One job looks like this (shortened):
+## What data can you get from Greenhouse?
+
+![Table of real jobs with company, title, location, pay range, currency and posting date](https://raw.githubusercontent.com/jonkermoo/greenhouse-jobs-scraper/main/assets/readme/output.png?v=1)
+
+| Group | Fields |
+|---|---|
+| **Job** | Title, company, department, location, offices, remote or not, language |
+| **Pay** | Lowest and highest pay, currency, per year, month or hour, and every published range |
+| **Dates** | First published, last updated, application deadline |
+| **Description** | Full text, clean and as HTML |
+| **Links and IDs** | Job page, company job board, job and requisition IDs |
+| **Extra fields** | Anything else the company publishes, such as employment type |
+
+<details>
+<summary>Example row (JSON, shortened)</summary>
 
 ```json
 {
@@ -49,65 +75,100 @@ One job looks like this (shortened):
 }
 ```
 
-## What does Greenhouse Jobs Scraper do?
+</details>
 
-It turns the career pages of companies that hire through Greenhouse into a spreadsheet. Enter a company name and get **every open job with its salary, location, department, dates, full description and link**, as Excel, CSV or JSON, or through the API.
+## What can you use it for?
 
-- **Just type the name.** Company names, websites and Greenhouse links all work.
-- **More salaries.** Some companies leave the pay fields empty and write the range in the job text. You get those too, marked so you can tell them apart.
-- **Only new jobs.** Run it daily and get only jobs you have not received before.
-- **Pay only for jobs you get.** No start fee. Companies that are not found are free, and the run tells you which ones.
-- **Your limit is exact.** Ask for 50 jobs and you never get, or pay for, 51.
-
-## How to use it
-
-**All open jobs at a few companies**
+**Follow new jobs at companies you like** (schedule it daily)
 
 ```json
-{ "companies": ["Figma", "Discord", "www.gitlab.com"], "maxJobs": 1000 }
+{ "companies": ["Stripe", "Anthropic", "Reddit"], "titleKeywords": ["engineer", "developer"], "remoteOnly": true, "onlyNew": true, "maxJobs": 500 }
 ```
 
-**New remote engineering jobs, every day** (add a daily schedule)
+**Compare pay for one role in one city**
 
 ```json
-{
-  "companies": ["Stripe", "Anthropic", "Reddit"],
-  "titleKeywords": ["engineer", "developer"],
-  "remoteOnly": true,
-  "onlyNew": true,
-  "maxJobs": 500
-}
+{ "companies": ["Airbnb", "Lyft", "Pinterest"], "titleKeywords": ["product manager"], "locations": ["San Francisco"] }
 ```
 
-**Compare pay in one city**
+**See where a competitor is hiring**
 
 ```json
-{ "companies": ["Airbnb", "Lyft", "Pinterest"], "locations": ["San Francisco"], "titleKeywords": ["product manager"] }
+{ "companies": ["www.figma.com"], "maxJobs": 1000 }
 ```
 
-## What data do you get?
+## How to scrape Greenhouse jobs
 
-![Table of real jobs with company, title, location, pay range, currency and posting date](https://raw.githubusercontent.com/jonkermoo/greenhouse-jobs-scraper/main/assets/readme/output.png?v=1)
+1. Open [Greenhouse Jobs Scraper on Apify](https://apify.com/datacrush/greenhouse-jobs-scraper) and click **Try for free**.
+2. Type company names, websites or Greenhouse links into **Companies**.
+3. Click **Start**.
+4. Download the results, or send them to Google Sheets, Make, Zapier, n8n or your own app.
 
-| Group | Fields |
+## Pricing
+
+You pay per saved job, with no start fee, and companies that aren't found are free. See [current rates on Apify](https://apify.com/datacrush/greenhouse-jobs-scraper/pricing).
+
+## Settings
+
+| Setting | What it does |
 |---|---|
-| **Job** | Title, company, department, location, offices, remote or not, language |
-| **Pay** | Minimum, maximum, currency, per year, month or hour, and every published range |
-| **Dates** | First published, last updated, application deadline |
-| **Text** | Full description as clean text and HTML |
-| **Links and IDs** | Job page link, company board link, job and requisition IDs |
+| **Companies** | Names, websites or Greenhouse links. A link to a single job works too. |
+| **Job title keywords** | Keeps only jobs whose title matches at least one entry. All words of that entry must be in the title. |
+| **Locations** | Keeps only jobs in these cities, states or countries. |
+| **Remote jobs only** | Keeps jobs whose location or title says remote. |
+| **Posted in the last ... days** | Keeps only recent jobs. |
+| **Maximum jobs** | The most jobs the run saves, across all companies. |
+| **Only new jobs since the last run** | Skips jobs you already received with the same filters. |
+| **Skip titles with these words** | Leaves out titles such as senior or intern. |
+| **Maximum jobs per company** | Stops one big company from using up your limit. |
+| **Include full job descriptions** | On by default, same price. Turn it off for smaller files. |
+| **Memory name** | Keeps one memory for "only new" when you change filters. |
 
-## How much does it cost?
+## How does it compare with other Greenhouse scrapers?
 
-**$1.25 per 1,000 jobs**, descriptions and salaries included. 100 jobs cost about 13 cents. There is no start fee, and a run that finds no new jobs has no job charge.
+| | **This scraper** | Others we tested |
+|---|---|---|
+| Cost of 1,000 jobs with descriptions | **$1.25** | $0.96 to $2.01 |
+| Salaries found, 23 jobs that publish one | **23** | 0 to 23 |
+| Time for those 23 jobs | **About 3 s** | 3 to 6 s |
 
-## Good to know
+<details>
+<summary>How we measured</summary>
 
-- **The company must use Greenhouse.** Many large employers use another system. Those are listed as not found, for free.
-- **Check names that could mean two companies.** Every row shows the company and its board link. For an exact match, use the Greenhouse link.
-- **Not every job publishes pay.** Salary fields are then empty. Pay marked `description` was read from the job text, so check it before you rely on it.
+- **When and where:** 19 and 20 December 2026, on the Apify platform, on a free plan.
+- **Scrapers:** six Greenhouse job scrapers from Apify Store, one run each on Discord's 23 open jobs. This scraper ran twice, in 2.5 and 3.2 seconds. With single runs, treat small time differences as a tie.
+- **Salaries:** three of the six returned all 23, one returned 10 because it limits free plans to 10 jobs, one returned 1 and one has no salary fields. For one of them we turned on its option for pay details.
+- **Cost:** list prices on Apify's free plan, with start fees and descriptions. Prices can change.
+- **The 59% in the banner:** 7,401 of 12,580 jobs from 42 well-known companies had a salary, on 20 December 2026.
+
+</details>
+
+## Limits worth knowing
+
+- **The company must hire through Greenhouse.** Many large employers use another system. Those are reported as not found, for free.
+- **Unclear names are skipped, not guessed.** If "Mercury" leads to a job board owned by "Mercury Insurance", the run tells you, charges nothing and gives you the link to use if it's the right one. Two companies can still share the exact same name, so every row shows the job board it came from.
+- **Not every job publishes pay.** The salary fields are then empty. Pay marked `description` was read from the job text, so check it before you rely on it.
 - **The location filter compares place names.** Companies write these differently, so add other spellings if you miss jobs.
-- **Long lists take a little longer.** Expect roughly 100 company names a minute. Greenhouse links are faster than names.
-- **Results are live.** Jobs are read when you run it, so closed jobs do not show up.
+- **Long lists take longer.** Expect roughly 100 company names a minute. Greenhouse links are faster than names.
 
-This Actor is independent and not affiliated with Greenhouse. Found a problem? Open an issue on the [Actor's Issues tab](https://apify.com/datacrush/greenhouse-jobs-scraper/issues).
+## FAQ
+
+**Can I use it with ChatGPT, Claude or another AI agent?**
+Yes, with AI tools that can connect to Apify's MCP server, which lets them run Apify scrapers for you.
+
+**Can I run it on a schedule or from my own code?**
+Yes. Use Apify **Schedules**, or the Apify API with its JavaScript and Python clients.
+
+**What happens if one of my companies isn't found?**
+The others still finish. The missing one is listed with its reason, and it costs nothing.
+
+**Are the jobs up to date?**
+Yes. Jobs are read when you run it, so closed jobs don't show up.
+
+**Is it legal?**
+It reads job ads that companies publish for every visitor. Laws and website terms differ, so check what applies to you, especially before republishing data.
+
+**Need help or a feature?**
+Open an issue on the **Issues** tab of the Apify page.
+
+<sub>Independent tool, not affiliated with or endorsed by Greenhouse or the companies named here.</sub>
