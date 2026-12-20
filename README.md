@@ -115,7 +115,7 @@ You pay per saved job, with no start fee, and companies that aren't found are fr
 | **Companies** | Names, websites or Greenhouse links. A link to a single job works too. |
 | **Job title keywords** | Keeps only jobs whose title matches at least one entry. All words of that entry must be in the title. |
 | **Locations** | Keeps only jobs in these cities, states or countries. |
-| **Remote jobs only** | Keeps jobs whose location or title says remote. |
+| **Remote jobs only** | Keeps jobs marked remote in the location, the title or the company's workplace field. |
 | **Posted in the last ... days** | Keeps only recent jobs. |
 | **Maximum jobs** | The most jobs the run saves, across all companies. |
 | **Only new jobs since the last run** | Skips jobs you already received with the same filters. |
@@ -148,7 +148,8 @@ You pay per saved job, with no start fee, and companies that aren't found are fr
 - **The company must hire through Greenhouse.** Many large employers use another system. Those are reported as not found, for free.
 - **Unclear names are skipped, not guessed.** If "Mercury" leads to a job board owned by "Mercury Insurance", the run tells you, charges nothing and gives you the link to use if it's the right one. Two companies can still share the exact same name, so every row shows the job board it came from.
 - **Not every job publishes pay.** The salary fields are then empty. Pay marked `description` was read from the job text, so check it before you rely on it.
-- **The location filter compares place names.** Companies write these differently, so add other spellings if you miss jobs.
+- **The location filter reads what the company wrote.** Short and full names both work, like CA or California. A job that only names a small city may not be linked to its state or country, so add cities if you miss jobs.
+- **One job can be posted in several places.** Companies often publish a separate posting per city, and each is its own row. They usually share the same `internalJobId`, so you can group them.
 - **Long lists take longer.** Expect roughly 100 company names a minute. Greenhouse links are faster than names.
 
 ## FAQ
@@ -161,6 +162,9 @@ Yes. Use Apify **Schedules**, or the Apify API with its JavaScript and Python cl
 
 **What happens if one of my companies isn't found?**
 The others still finish. The missing one is listed with its reason, and it costs nothing.
+
+**What if a company fails because Greenhouse is busy?**
+The scraper waits and tries again. If it still can't get through, the run lists that company and doesn't charge for it. Run it again later with just those companies.
 
 **Are the jobs up to date?**
 Yes. Jobs are read when you run it, so closed jobs don't show up.
