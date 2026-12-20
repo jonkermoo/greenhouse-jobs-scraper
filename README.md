@@ -110,19 +110,19 @@ You pay per saved job, with no start fee, and companies that aren't found are fr
 
 ## Settings
 
-| Setting | What it does |
-|---|---|
-| **Companies** | Names, websites or Greenhouse links. A link to a single job works too. |
-| **Job title keywords** | Keeps only jobs whose title matches at least one entry. All words of that entry must be in the title. |
-| **Locations** | Keeps only jobs in these cities, states or countries. |
-| **Remote jobs only** | Keeps jobs marked remote in the location, the title or the company's workplace field. |
-| **Posted in the last ... days** | Keeps only recent jobs. |
-| **Maximum jobs** | The most jobs the run saves, across all companies. |
-| **Only new jobs since the last run** | Skips jobs you already received with the same filters. |
-| **Skip titles with these words** | Leaves out titles such as senior or intern. |
-| **Maximum jobs per company** | Stops one big company from using up your limit. |
-| **Include full job descriptions** | On by default, same price. Turn it off for smaller files. |
-| **Memory name** | Keeps one memory for "only new" when you change filters. |
+| Setting | Field | Default | What it does |
+|---|---|---|---|
+| **Companies** | `companies` | required | Names, websites or Greenhouse links. A link to a single job works too. |
+| **Job title keywords** | `titleKeywords` | `[]` | Keeps only jobs whose title matches at least one entry. All words of that entry must be in the title. |
+| **Locations** | `locations` | `[]` | Keeps only jobs in these cities, states or countries. |
+| **Remote jobs only** | `remoteOnly` | `false` | Keeps jobs marked remote in the location, the title or the company's workplace field. |
+| **Posted in the last ... days** | `postedWithinDays` | none | Keeps only recent jobs. |
+| **Maximum jobs** | `maxJobs` | `100` | The most jobs the run saves, across all companies. |
+| **Only new jobs since the last run** | `onlyNew` | `false` | Skips jobs you already received with the same filters. |
+| **Skip titles with these words** | `excludeKeywords` | `[]` | Leaves out titles such as senior or intern. |
+| **Maximum jobs per company** | `maxJobsPerCompany` | `0` | Stops one big company from using up your limit. `0` is no limit. |
+| **Include full job descriptions** | `includeDescription` | `true` | On by default, same price. Turn it off for smaller files. |
+| **Memory name** | `monitorName` | none | Keeps one memory for "only new" when you change filters. |
 
 ## How does it compare with other Greenhouse scrapers?
 
